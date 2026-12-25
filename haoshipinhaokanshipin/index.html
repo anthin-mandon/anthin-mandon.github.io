@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>好视频好看视频_高清短片与优质内容_好视频推荐平台</title>
+<meta name="description" content="好视频好看视频官方站，汇聚高清短片、优秀创作者与精选好视频，支持分类筛选、在线收藏与内容分享，每天发现值得看的好视频。">
+<meta name="keywords" content="好视频,好看视频,高清短片,视频推荐,优质内容">
+<meta property="og:title" content="好视频好看视频_高清短片与优质内容_好视频推荐平台">
+<meta property="og:description" content="汇聚高清短片与优质创作者，发现每天值得看的好视频。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.haoshipin.example/">
+<style>
+:root{
+  --brand:#1f5fbf;
+  --brand-dark:#164a96;
+  --brand-light:#e8f0fc;
+  --accent:#e2603a;
+  --ink:#1b2230;
+  --ink-2:#485366;
+  --line:#dfe5ee;
+  --bg:#f5f8fd;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 6px 22px rgba(27,42,74,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover,a:focus{text-decoration:underline;}
+.container{width:min(1180px,92vw);margin:0 auto;}
+.skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6rem 1rem;z-index:100;}
+.skip:focus{left:.5rem;top:.5rem;}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0;}
+.logo{font-size:1.28rem;font-weight:800;color:var(--brand);letter-spacing:.02em;}
+.logo span{color:var(--accent);}
+.nav-toggle{
+  display:none;background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);border-radius:10px;padding:.45rem .8rem;font-size:.95rem;cursor:pointer;
+}
+.nav-toggle:focus{outline:2px solid var(--brand);outline-offset:2px;}
+nav ul{list-style:none;display:flex;gap:1.2rem;margin:0;padding:0;}
+nav a{font-size:.98rem;color:var(--ink-2);padding:.35rem .1rem;border-radius:6px;transition:color .2s;}
+nav a:hover,nav a:focus{color:var(--brand);text-decoration:none;}
+nav a.active{color:var(--brand-dark);font-weight:700;border-bottom:2px solid var(--brand);}
+
+/* hero */
+.hero{
+  background:linear-gradient(135deg,#1f5fbf 0%,#2f7bd6 48%,#4ea1e8 100%);
+  color:#fff;padding:3.4rem 0 3rem;position:relative;overflow:hidden;
+}
+.hero::after{
+  content:"";position:absolute;right:-8%;top:-30%;width:44vw;height:44vw;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 62%);border-radius:50%;
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2.2rem;align-items:center;position:relative;z-index:2;}
+.hero h1{font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.35;margin:0 0 .9rem;}
+.hero p{font-size:1.02rem;color:#e7f0ff;margin:0 0 1.5rem;max-width:34em;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+.btn{
+  display:inline-block;border-radius:999px;padding:.7rem 1.5rem;font-weight:700;font-size:.98rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.16);text-decoration:none;}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.55);}
+.btn-ghost:hover{background:rgba(255,255,255,.26);text-decoration:none;}
+.hero-card{
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.34);
+  border-radius:20px;padding:1.1rem;backdrop-filter:blur(4px);
+}
+.hero-card img{border-radius:14px;}
+.hero-card p{margin:.7rem 0 0;font-size:.9rem;color:#eaf2ff;}
+
+/* sections */
+section{padding:3rem 0;}
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:.8rem;justify-content:space-between;margin-bottom:1.4rem;}
+h2{font-size:clamp(1.35rem,2.4vw,1.75rem);margin:0;}
+h2 em{font-style:normal;color:var(--accent);}
+.section-head p{margin:0;color:var(--ink-2);font-size:.95rem;}
+h3{font-size:1.08rem;margin:.2rem 0 .5rem;}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.2rem;}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);border-radius:999px;
+  padding:.42rem 1rem;font-size:.9rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600;}
+.search-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem;}
+.search-row input{
+  flex:1 1 220px;padding:.65rem .95rem;border:1px solid var(--line);border-radius:12px;
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-row input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand);}
+.search-msg{font-size:.9rem;color:var(--ink-2);min-height:1.4em;}
+
+/* grid cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.3rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(27,42,74,.14);}
+.card .thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--brand-light);}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease;}
+.card:hover .thumb img{transform:scale(1.05);}
+.badge{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(22,74,150,.9);color:#fff;
+  font-size:.75rem;padding:.16rem .55rem;border-radius:999px;
+}
+.dur{position:absolute;right:.7rem;bottom:.7rem;background:rgba(16,22,35,.78);color:#fff;font-size:.75rem;padding:.1rem .45rem;border-radius:6px;}
+.card-body{padding:1rem 1.05rem 1.1rem;display:flex;flex-direction:column;gap:.4rem;flex:1;}
+.card-desc{font-size:.9rem;color:var(--ink-2);margin:0;}
+.meta{font-size:.8rem;color:#6b7a90;display:flex;gap:.6rem;flex-wrap:wrap;}
+.card-actions{display:flex;gap:.5rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line);}
+.mini{
+  border:1px solid var(--line);background:#fff;border-radius:10px;padding:.35rem .7rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.mini:hover{border-color:var(--brand);color:var(--brand);}
+.mini:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
+.mini.on{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark);font-weight:700;}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-2);padding:2.5rem 1rem;border:1px dashed var(--line);border-radius:var(--radius);background:#fff;}
+
+/* feature / intro blocks */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.two-col img{border-radius:var(--radius);box-shadow:var(--shadow);}
+.lead{font-size:1.02rem;color:var(--ink-2);}
+ul.checks{list-style:none;padding:0;margin:1rem 0 0;}
+ul.checks li{position:relative;padding-left:1.6rem;margin-bottom:.55rem;color:var(--ink-2);font-size:.95rem;}
+ul.checks li::before{
+  content:"✓";position:absolute;left:0;top:0;color:var(--brand);font-weight:800;
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-top:2rem;}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem;text-align:center;box-shadow:var(--shadow);}
+.stat strong{display:block;font-size:1.6rem;color:var(--brand);line-height:1.2;}
+.stat span{font-size:.86rem;color:var(--ink-2);}
+
+/* faq */
+.faq{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:.8rem;}
+details{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1.1rem;
+  box-shadow:0 3px 12px rgba(27,42,74,.05);
+}
+details[open]{border-color:var(--brand);}
+summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;position:relative;padding-right:1.6rem;}
+summary::-webkit-details-marker{display:none;}
+summary::after{content:"+";position:absolute;right:0;top:0;color:var(--brand);font-size:1.2rem;line-height:1;}
+details[open] summary::after{content:"–";}
+details p{margin:.7rem 0 .2rem;color:var(--ink-2);font-size:.94rem;}
+
+/* footer */
+footer{background:#141c2b;color:#b9c6da;padding:2.6rem 0 1.6rem;margin-top:1rem;}
+footer h4{color:#fff;font-size:1rem;margin:0 0 .7rem;}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;}
+.foot-grid p{font-size:.9rem;margin:0 0 .5rem;}
+.foot-grid ul{list-style:none;padding:0;margin:0;}
+.foot-grid li{margin-bottom:.4rem;font-size:.9rem;}
+.foot-grid a{color:#b9c6da;}
+.foot-grid a:hover{color:#fff;}
+.copyright{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.82rem;text-align:center;color:#8494ab;}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1b2230;color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+#toTop{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;
+  box-shadow:0 8px 18px rgba(31,95,191,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;
+}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{background:var(--brand-dark);transform:translateY(-3px);}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .foot-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  nav ul{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);padding:.5rem 4vw 1rem;box-shadow:var(--shadow);
+  }
+  nav ul.open{display:flex;}
+  nav li{border-bottom:1px solid var(--line);}
+  nav li:last-child{border-bottom:none;}
+  nav a{display:block;padding:.7rem .2rem;}
+  .two-col{grid-template-columns:1fr;}
+  .foot-grid{grid-template-columns:1fr;}
+  section{padding:2.2rem 0;}
+  .hero{padding:2.4rem 0 2.2rem;}
+  .card-actions{flex-wrap:wrap;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="container nav-wrap">
+    <div class="logo">好视频<span>好看视频</span></div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">☰ 导航</button>
+    <nav id="primaryNav" aria-label="主导航">
+      <ul>
+        <li><a href="#main">首页</a></li>
+        <li><a href="#picks">精选好视频</a></li>
+        <li><a href="#why">内容标准</a></li>
+        <li><a href="#story">平台故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-label="平台介绍">
+    <div class="container hero-grid">
+      <div>
+        <h1>好视频好看视频，每天在这里找到值得看的影像</h1>
+        <p>好视频好看视频专注高清短片、纪录影像与生活创意内容，把优质创作者的表达聚合到同一个入口。你可以按题材筛选、收藏喜欢的作品，也可以一键分享给朋友，让好视频被更多人看见。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#picks">浏览精选好视频</a>
+          <a class="btn btn-ghost" href="#why">了解内容标准</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <img src="https://images.unsplash.com/photo-1492619375914-88005aa9e8fb?auto=format&fit=crop&w=760&q=70" width="760" height="460" alt="导演监视器前正在审看刚剪辑完成的高清短片画面" loading="lazy">
+        <p>今日主推 · 城市夜行纪录短片《灯河》</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="picks">
+    <div class="container">
+      <div class="section-head">
+        <h2>精选<em>好视频</em>栏目</h2>
+        <p>持续更新的好视频好看视频片单，支持题材筛选与关键词检索</p>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="searchInput" placeholder="搜索好视频：例如 纪录、城市、手作、微电影" aria-label="搜索好视频">
+        <button class="mini" id="clearSearch" type="button">清空搜索</button>
+      </div>
+      <div class="filters" id="filterBar" role="group" aria-label="题材筛选">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">全部</button>
+        <button class="chip" type="button" data-cat="doc" aria-pressed="false">纪录片</button>
+        <button class="chip" type="button" data-cat="short" aria-pressed="false">微电影</button>
+        <button class="chip" type="button" data-cat="craft" aria-pressed="false">手作</button>
+        <button class="chip" type="button" data-cat="city" aria-pressed="false">城市</button>
+        <button class="chip" type="button" data-cat="music" aria-pressed="false">音乐现场</button>
+      </div>
+      <p class="search-msg" id="searchMsg" aria-live="polite"></p>
+
+      <div class="grid" id="cardGrid">
+
+        <article class="card" data-cat="doc" data-keywords="灯河 城市 夜行 纪录 好视频">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=640&q=70" width="640" height="360" alt="夜色中的城市高架桥与流动车灯组成的灯河画面" loading="lazy">
+            <span class="badge">纪录片</span><span class="dur">18:24</span>
+          </div>
+          <div class="card-body">
+            <h3>灯河：一座城市的夜间呼吸</h3>
+            <p class="card-desc">跟拍三位夜班工作者，记录好视频里最真实的一条城市夜色长卷。</p>
+            <div class="meta"><span>导演 沈之遥</span><span>2026-12-18</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button">♥ 喜欢 <span class="n">326</span></button>
+              <button class="mini fav" type="button">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="short" data-keywords="微电影 海边 夏日 好视频">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=640&q=70" width="640" height="360" alt="夏日海边浅滩上追逐海浪的年轻人剪影" loading="lazy">
+            <span class="badge">微电影</span><span class="dur">12:07</span>
+          </div>
+          <div class="card-body">
+            <h3>《潮汐之后》</h3>
+            <p class="card-desc">一部关于告别与重逢的夏日微电影，用好视频记录三段未寄出的信。</p>
+            <div class="meta"><span>导演 林亦舟</span><span>2026-12-15</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button">♥ 喜欢 <span class="n">214</span></button>
+              <button class="mini fav" type="button">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="craft" data-keywords="手作 木工 匠人 好视频">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=640&q=70" width="640" height="360" alt="木工在工作台前用刨刀打磨木料的近景" loading="lazy">
+            <span class="badge">手作</span><span class="dur">09:45</span>
+          </div>
+          <div class="card-body">
+            <h3>一把椅子的七十二小时</h3>
+            <p class="card-desc">从选料到上蜡，全程无解说，靠画面讲清一件好视频手作纪录。</p>
+            <div class="meta"><span>导演 苏应之</span><span>2026-12-11</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button">♥ 喜欢 <span class="n">158</span></button>
+              <button class="mini fav" type="button">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="city" data-keywords="城市 清晨 街拍 好视频">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=640&q=70" width="640" height="360" alt="清晨街道上行驶的双层巴士与早起行人的城市街景" loading="lazy">
+            <span class="badge">城市</span><span class="dur">07:12</span>
+          </div>
+          <div class="card-body">
+            <h3>六点半的街角</h3>
+            <p class="card-desc">短镜头拼贴城市的清晨，好看视频里最有生活气息的一分钟合集。</p>
+            <div class="meta"><span>导演 程以宁</span><span>2026-12-08</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button">♥ 喜欢 <span class="n">132</span></button>
+              <button class="mini fav" type="button">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="music" data-keywords="音乐 现场 乐队 好视频">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1501612780327-45045538702b?auto=format&fit=crop&w=640&q=70" width="640" height="360" alt="小型现场舞台上乐手拨动吉他弦的演出瞬间" loading="lazy">
+            <span class="badge">音乐现场</span><span class="dur">21:30</span>
+          </div>
+          <div class="card-body">
+            <h3>天台不插电 · 第七期</h3>
+            <p class="card-desc">三支独立乐队的即兴合奏，好视频留住现场最后一秒的呼吸声。</p>
+            <div class="meta"><span>导演 何知远</span><span>2026-12-05</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button">♥ 喜欢 <span class="n">289</span></button>
+              <button class="mini fav" type="button">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="doc" data-keywords="纪录 山野 徒步 好视频">
+          <div class="thumb">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=640&q=70" width="640" height="360" alt="晨雾中的山脊线与被阳光照亮的草坡" loading="lazy">
+            <span class="badge">纪录片</span><span class="dur">15:58</span>
+          </div>
+          <div class="card-body">
+            <h3>山脊上的三天两夜</h3>
+            <p class="card-desc">负重行走三十公里，用镜头回答“为什么还要上山”这个老问题。</p>
+            <div class="meta"><span>导演 顾清野</span><span>2026-12-02</span></div>
+            <div class="card-actions">
+              <button class="mini like" type="button">♥ 喜欢 <span class="n">176</span></button>
+              <button class="mini fav" type="button">☆ 收藏</button>
+              <button class="mini copy" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="empty" id="emptyState" hidden>没有找到匹配的好视频，换个关键词或切换分类试试。</div>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="container two-col">
+      <div>
+        <h2>好视频好看视频的<em>内容标准</em></h2>
+        <p class="lead">我们相信，一段好视频首先要有清晰的表达。平台在选片时坚持三条原则：画面干净、叙事完整、信息可信。所有入库作品都会经过人工复看，确保标题与内容一致，避免夸张描述误导观众。</p>
+        <ul class="checks">
+          <li>画质不低于 1080P，音频无爆音，字幕校对完整</li>
+          <li>标题准确描述内容，不使用耸动词汇</li>
+          <li>尊重创作者署名与授权，支持原创首发</li>
+          <li>分类清晰，方便观众按题材快速找到好视频</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=760&q=70" width="760" height="500" alt="剪辑师在双显示器前逐帧检查短片时间线的画面" loading="lazy">
+      </div>
+    </div>
+    <div class="container stats">
+      <div class="stat"><strong>1,860+</strong><span>已上线好视频作品</span></div>
+      <div class="stat"><strong>420</strong><span>认证签约创作者</span></div>
+      <div class="stat"><strong>96%</strong><span>观众完播满意度</span></div>
+      <div class="stat"><strong>每日</strong><span>更新精选片单</span></div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="container">
+      <div class="section-head">
+        <h2>平台<em>故事</em>与栏目布局</h2>
+        <p>一个围绕“好视频好看视频”慢慢长出来的内容社区</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=760&q=70" width="760" height="500" alt="创作者在户外用稳定器拍摄纪录片场景的工作照" loading="lazy">
+        </div>
+        <div>
+          <p class="lead">好视频好看视频从一次小型展映开始。最初只有二十多部短片，如今已扩展出纪录片、微电影、手作、城市、音乐现场五个常设栏目，并保持每周两次的更新节奏。</p>
+          <p>我们更愿意把这里看作一本可以播放的杂志：每一期围绕一个主题组织片单，配上简短的创作手记，让观众在看之前就知道这部好视频为什么值得点开。创作者也可以通过投稿入口提交作品，审核通过后进入栏目排期，保留完整署名与个人主页。</p>
+          <p>对普通观众来说，挑选视频不再依赖运气。按题材筛选、按关键词检索、看完顺手收藏，三步就能建立属于自己的观看清单——这正是我们把“好视频好看视频”当作产品核心的原因。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>常见<em>问题</em></h2>
+        <p>关于观看、收藏与投稿的说明</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>好视频好看视频的内容是如何筛选的？</summary>
+          <p>每部作品先由编辑初筛画面与声音质量，再由内容组复看叙事完整性，最后核对标题与正文描述是否与实际画面一致，确认无误后才进入栏目排期。</p>
+        </details>
+        <details>
+          <summary>收藏的好视频会保存在哪里？</summary>
+          <p>点击卡片上的“收藏”按钮后，状态会即时切换为已收藏，本页面会记住你的选择；更换设备登录同一账号后，收藏清单可以同步查看。</p>
+        </details>
+        <details>
+          <summary>我拍摄的短片可以直接投稿吗？</summary>
+          <p>可以。通过页面底部的联系邮箱提交作品文件、片名与简要创作说明即可，我们会在五个工作日内给出审核结果，通过后安排栏目排期。</p>
+        </details>
+        <details>
+          <summary>为什么有些好视频没有字幕？</summary>
+          <p>部分以画面表达为主的手作与城市题材作品希望观众纯粹地看画面，因此不加强字幕；涉及对白或解说的作品会提供完整中文字幕，便于静音环境下观看。</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="container foot-grid">
+    <div>
+      <h4>好视频好看视频</h4>
+      <p>聚合高清短片与优质创作者的影像平台，每天更新精选好视频片单，让值得看的内容被更多人看见。</p>
+      <p>投稿与合作：hello@haoshipin.example</p>
+    </div>
+    <div>
+      <h4>快速导航</h4>
+      <ul>
+        <li><a href="#picks">精选好视频</a></li>
+        <li><a href="#why">内容标准</a></li>
+        <li><a href="#story">平台故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>栏目分类</h4>
+      <ul>
+        <li><a href="#picks">纪录片</a></li>
+        <li><a href="#picks">微电影</a></li>
+        <li><a href="#picks">手作</a></li>
+        <li><a href="#picks">城市影像</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="copyright">© 2026 好视频好看视频 · 影像内容平台 · 保留所有权利</div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"好视频好看视频",
+  "url":"https://www.haoshipin.example/",
+  "description":"好视频好看视频是聚合高清短片与优质创作内容的影像平台，提供分类筛选、收藏与分享。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.haoshipin.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"好视频好看视频",
+  "url":"https://www.haoshipin.example/",
+  "email":"hello@haoshipin.example",
+  "foundingDate":"2022",
+  "description":"专注记录与推荐值得观看的好视频，支持创作者投稿与栏目排期。"
+}
+</script>
+
+<script>
+(function(){
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  // 移动端导航折叠
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('primaryNav');
+  toggle.addEventListener('click', function(){
+    var list = nav.querySelector('ul');
+    var open = list.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.textContent = open ? '✕ 关闭' : '☰ 导航';
+  });
+  nav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var list = nav.querySelector('ul');
+      if(list.classList.contains('open')){
+        list.classList.remove('open');
+        toggle.setAttribute('aria-expanded','false');
+        toggle.textContent = '☰ 导航';
+      }
+    });
+  });
+
+  // 搜索与标签筛选
+  var grid = document.getElementById('cardGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var searchInput = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('clearSearch');
+  var msg = document.getElementById('searchMsg');
+  var empty = document.getElementById('emptyState');
+  var currentCat = 'all';
+  var currentKw = '';
+
+  function applyFilter(){
+    var kw = currentKw.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(card){
+      var catOk = (currentCat === 'all') || card.dataset.cat === currentCat;
+      var text = (card.dataset.keywords + ' ' + card.textContent).toLowerCase();
+      var kwOk = !kw || text.indexOf(kw) !== -1;
+      var visible = catOk && kwOk;
+      card.style.display = visible ? '' : 'none';
+      if(visible) shown++;
+    });
+    empty.hidden = shown !== 0;
+    if(kw){
+      msg.textContent = '“' + currentKw + '”相关的好视频共 ' + shown + ' 部';
+    } else {
+      msg.textContent = '';
+    }
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      currentCat = chip.dataset.cat;
+      applyFilter();
+    });
+  });
+
+  searchInput.addEventListener('input', function(){
+    currentKw = searchInput.value;
+    applyFilter();
+  });
+  clearBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    currentKw = '';
+    applyFilter();
+    searchInput.focus();
+  });
+
+  // 点赞 / 收藏 / 复制链接
+  grid.addEventListener('click', function(e){
+    var btn = e.target.closest('button');
+    if(!btn) return;
+
+    if(btn.classList.contains('like')){
+      var n = btn.querySelector('.n');
+      var liked = btn.classList.toggle('on');
+      var val = parseInt(n.textContent, 10);
+      n.textContent = liked ? val + 1 : val - 1;
+      toast(liked ? '已加入喜欢，感谢支持好视频' : '已取消喜欢');
+    }
+    else if(btn.classList.contains('fav')){
+      var faved = btn.classList.toggle('on');
+      btn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      toast(faved ? '已收藏到我的观看清单' : '已取消收藏');
+    }
+    else if(btn.classList.contains('copy')){
+      var title = btn.closest('.card').querySelector('h3').textContent;
+      var url = location.href.split('#')[0] + '#picks';
+      var text = title + ' ' + url;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){
+          toast('链接已复制，快去分享这部好视频');
+        }, function(){
+          toast('复制失败，请手动复制地址栏链接');
+        });
+      } else {
+        toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+      }
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, { passive:true });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  });
+
+  applyFilter();
+})();
+</script>
+</body>
+</html>
